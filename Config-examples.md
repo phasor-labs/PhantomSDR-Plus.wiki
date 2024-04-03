@@ -1,3 +1,5 @@
+**# First run the install.sh!**
+
 # RX888 MKII
 ```rx888_stream -f ../rx888_stream/SDDC_FX3.img -s 64000000 -g 90 -m low -d --pga -o - | build/spectrumserver --config config.toml```
 
