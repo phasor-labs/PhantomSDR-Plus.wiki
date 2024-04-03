@@ -1,126 +1,130 @@
 # RX888 MKII
-`rx888_stream -f ../rx888_stream/SDDC_FX3.img -s 64000000 -g 90 -m low -d --pga -o - | build/spectrumserver --config config.toml`
-`[server]`
-`port=1337 # Server port`
-`html_root="html-svelte/dist/" # HTML files to be hosted`
-`otherusers=1 # Send where other users are listening, 0 to disable`
-`threads=1`
+```rx888_stream -f ../rx888_stream/SDDC_FX3.img -s 64000000 -g 90 -m low -d --pga -o - | build/spectrumserver --config config.toml```
+
+```
+[server]
+port=1337 # Server port
+html_root="html-svelte/dist/" # HTML files to be hosted
+otherusers=1 # Send where other users are listening, 0 to disable
+threads=1
 
 
 
-`[websdr]`
-`register_online=true # If the SDR should be registered on https://sdr-list.xyz then put it to true`
-`name="Aachen WebSDR" # Name that is shown on https://sdr-list.xyz`
-`antenna="Mag-Loop" # Antenna that is shown on https://sdr-list.xyz`
-`grid_locator="JO30bs" # 4 or 6 length Grid Locatlr shown on https://sdr-list.xyz`
+[websdr]
+register_online=true # If the SDR should be registered on https://sdr-list.xyz then put it to true
+name="Aachen WebSDR" # Name that is shown on https://sdr-list.xyz
+antenna="Mag-Loop" # Antenna that is shown on https://sdr-list.xyz
+grid_locator="JO30bs" # 4 or 6 length Grid Locatlr shown on https://sdr-list.xyz
 
-`[limits]`
-`audio=100`
-`waterfall=100`
-`events=100`
+[limits]
+audio=100
+waterfall=100
+events=100
 
-`[input]`
-`sps=64000000 # Input Sample Rate`
-`fft_size=4194304 # FFT bins`
-`fft_threads=10 # FFT threads`
-`frequency=0 # Baseband frequency`
-`signal="real" # real or iq`
-`accelerator="none" # Accelerator: none, cuda, opencl`
-`audio_sps=48000 # Audio Sample Rate`
-`audio_compression="flac" # flac or opus`
-`waterfall_size=2048`
-`waterfall_compression="zstd" # zstd or av1`
+[input]
+sps=64000000 # Input Sample Rate
+fft_size=4194304 # FFT bins
+fft_threads=10 # FFT threads
+frequency=0 # Baseband frequency
+signal="real" # real or iq
+accelerator="none" # Accelerator: none, cuda, opencl
+audio_sps=48000 # Audio Sample Rate
+audio_compression="flac" # flac or opus
+waterfall_size=2048
+waterfall_compression="zstd" # zstd or av1
 
 
-`[input.driver]`
-`name="stdin" # Driver name`
-`format="s16" # Sample format: u8, s8, u16, s16, u32, s32, f32, f64`
+[input.driver]
+name="stdin" # Driver name
+format="s16" # Sample format: u8, s8, u16, s16, u32, s32, f32, f64
 
-`[input.defaults]`
-`frequency=5505000 # Default frequency to show user`
-`modulation="USB" # Default modulation`
-
+[input.defaults]
+frequency=5505000 # Default frequency to show user
+modulation="USB" # Default modulation
+```
 
 # SDRPLAY
 _The T Parameter can be changed to 0 for Clones of SDRPlay_
-`miri_sdr -m 252 -e 2 -s 10000000 -f 100000000 -T 1 - | build/spectrumserver --config config.toml`
-`[server]`
-`port=1337 # Server port`
-`html_root="html-svelte/dist/" # HTML files to be hosted`
-`otherusers=1 # Send where other users are listening, 0 to disable`
-`threads=1`
+```miri_sdr -m 252 -e 2 -s 10000000 -f 100000000 -T 1 - | build/spectrumserver --config config.toml```
+```
+[server]
+port=1337 # Server port
+html_root="html-svelte/dist/" # HTML files to be hosted
+otherusers=1 # Send where other users are listening, 0 to disable
+threads=1
 
 
 
-`[websdr]`
-`register_online=true # If the SDR should be registered on https://sdr-list.xyz then put it to true`
-`name="Aachen WebSDR" # Name that is shown on https://sdr-list.xyz`
-`antenna="Mag-Loop" # Antenna that is shown on https://sdr-list.xyz`
-`grid_locator="JO30bs" # 4 or 6 length Grid Locatlr shown on https://sdr-list.xyz`
+[websdr]
+register_online=true # If the SDR should be registered on https://sdr-list.xyz then put it to true
+name="Aachen WebSDR" # Name that is shown on https://sdr-list.xyz
+antenna="Mag-Loop" # Antenna that is shown on https://sdr-list.xyz
+grid_locator="JO30bs" # 4 or 6 length Grid Locatlr shown on https://sdr-list.xyz
 
-`[limits]`
-`audio=100`
-`waterfall=100`
-`events=100`
+[limits]
+audio=100
+waterfall=100
+events=100
 
-`[input]`
-`sps=2400000 # Input Sample Rate`
-`fft_size=131072 # FFT bins`
-`frequency=100000000 # Baseband frequency`
-`signal="iq" # real or iq`
-`accelerator="none" # Accelerator: none, cuda, opencl`
-`audio_sps=48000 # Audio Sample Rate`
-`audio_compression="flac" # flac or opus`
-`waterfall_size=2048`
-`waterfall_compression="zstd" # zstd or av1`
+[input]
+sps=2400000 # Input Sample Rate
+fft_size=131072 # FFT bins
+frequency=100000000 # Baseband frequency
+signal="iq" # real or iq
+accelerator="none" # Accelerator: none, cuda, opencl
+audio_sps=48000 # Audio Sample Rate
+audio_compression="flac" # flac or opus
+waterfall_size=2048
+waterfall_compression="zstd" # zstd or av1
 
 
-`[input.driver]`
-`name="stdin" # Driver name`
-`format="s16" # Sample format: u8, s8, u16, s16, u32, s32, f32, f64`
+[input.driver]
+name="stdin" # Driver name
+format="s16" # Sample format: u8, s8, u16, s16, u32, s32, f32, f64
 
-`[input.defaults]`
-`frequency=100000000 # Default frequency to show user`
-`modulation="USB" # Default modulation`
-
+[input.defaults]
+frequency=100000000 # Default frequency to show user
+modulation="USB" # Default modulation
+```
 # RTLSDR
-`rtl_sdr -f 100000000 -s 2400000 - | build/spectrumserver --config config.toml`
-`[server]`
-`port=1337 # Server port`
-`html_root="html-svelte/dist/" # HTML files to be hosted`
-`otherusers=1 # Send where other users are listening, 0 to disable`
-`threads=1`
+```rtl_sdr -f 100000000 -s 2400000 - | build/spectrumserver --config config.toml```
+```
+[server]
+port=1337 # Server port
+html_root="html-svelte/dist/" # HTML files to be hosted
+otherusers=1 # Send where other users are listening, 0 to disable
+threads=1
 
 
 
-`[websdr]`
-`register_online=true # If the SDR should be registered on https://sdr-list.xyz then put it to true`
-`name="Aachen WebSDR" # Name that is shown on https://sdr-list.xyz`
-`antenna="Mag-Loop" # Antenna that is shown on https://sdr-list.xyz`
-`grid_locator="JO30bs" # 4 or 6 length Grid Locatlr shown on https://sdr-list.xyz`
+[websdr]
+register_online=true # If the SDR should be registered on https://sdr-list.xyz then put it to true
+name="Aachen WebSDR" # Name that is shown on https://sdr-list.xyz
+antenna="Mag-Loop" # Antenna that is shown on https://sdr-list.xyz
+grid_locator="JO30bs" # 4 or 6 length Grid Locatlr shown on https://sdr-list.xyz
 
-`[limits]`
-`audio=100`
-`waterfall=100`
-`events=100`
+[limits]
+audio=100
+waterfall=100
+events=100
 
-`[input]`
-`sps=2400000 # Input Sample Rate`
-`fft_size=131072 # FFT bins`
-`frequency=100000000 # Baseband frequency`
-`signal="iq" # real or iq`
-`accelerator="none" # Accelerator: none, cuda, opencl`
-`audio_sps=48000 # Audio Sample Rate`
-`audio_compression="flac" # flac or opus`
-`waterfall_size=2048`
-`waterfall_compression="zstd" # zstd or av1`
+[input]
+sps=2400000 # Input Sample Rate
+fft_size=131072 # FFT bins
+frequency=100000000 # Baseband frequency
+signal="iq" # real or iq
+accelerator="none" # Accelerator: none, cuda, opencl
+audio_sps=48000 # Audio Sample Rate
+audio_compression="flac" # flac or opus
+waterfall_size=2048
+waterfall_compression="zstd" # zstd or av1
 
 
-`[input.driver]`
-`name="stdin" # Driver name`
-`format="u8" # Sample format: u8, s8, u16, s16, u32, s32, f32, f64`
+[input.driver]
+name="stdin" # Driver name
+format="u8" # Sample format: u8, s8, u16, s16, u32, s32, f32, f64
 
-`[input.defaults]`
-`frequency=100000000 # Default frequency to show user`
-`modulation="USB" # Default modulation`
-
+[input.defaults]
+frequency=100000000 # Default frequency to show user
+modulation="USB" # Default modulation
+```
