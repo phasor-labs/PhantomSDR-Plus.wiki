@@ -130,3 +130,11 @@ format="u8" # Sample format: u8, s8, u16, s16, u32, s32, f32, f64
 frequency=100000000 # Default frequency to show user
 modulation="USB" # Default modulation
 ```
+
+# Other SDRS
+For other SDRS you can install SoapySDR (https://github.com/pothosware/SoapySDR)
+Then get the respective Driver for example for Airspy
+https://github.com/pothosware/SoapyAirspy
+And then get rx_tools https://github.com/rxseger/rx_tools
+And run these with ```rx_sdr -f frequency -s sample_rate -d driver=airspy```
+You have to adjust the config yourself based on the format etc.
