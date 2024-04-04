@@ -49,7 +49,7 @@ modulation="USB" # Default modulation
 
 # SDRPLAY
 _The T Parameter can be changed to 0 for Clones of SDRPlay_
-```miri_sdr -m 252 -e 2 -s 10000000 -f 100000000 -T 1 - | build/spectrumserver --config config.toml```
+```miri_sdr -m 252 -e 2 -s 2400000 -f 100000000 -T 1 - | build/spectrumserver --config config.toml```
 ```
 [server]
 port=1337 # Server port
