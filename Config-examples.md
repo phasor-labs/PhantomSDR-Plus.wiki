@@ -6,7 +6,7 @@
 ```
 [server]
 port=1337 # Server port
-html_root="html-svelte/dist/" # HTML files to be hosted
+html_root="frontend/dist/" # HTML files to be hosted
 otherusers=1 # Send where other users are listening, 0 to disable
 threads=1
 
@@ -51,7 +51,7 @@ _The T Parameter can be changed to 0 for Clones of SDRPlay_
 ```
 [server]
 port=1337 # Server port
-html_root="html-svelte/dist/" # HTML files to be hosted
+html_root="frontend/dist/" # HTML files to be hosted
 otherusers=1 # Send where other users are listening, 0 to disable
 threads=1
 
@@ -93,7 +93,7 @@ modulation="USB" # Default modulation
 ```
 [server]
 port=1337 # Server port
-html_root="html-svelte/dist/" # HTML files to be hosted
+html_root="frontend/dist/" # HTML files to be hosted
 otherusers=1 # Send where other users are listening, 0 to disable
 threads=1
 
