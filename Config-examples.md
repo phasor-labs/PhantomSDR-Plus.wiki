@@ -27,6 +27,7 @@ events=100
 [input]
 sps=64000000 # Input Sample Rate
 fft_size=4194304 # FFT bins
+brightness_offset=0 # Waterfall brightness offset. Reduce to negative if you see black regions in the waterfall
 fft_threads=10 # FFT threads
 frequency=0 # Baseband frequency
 signal="real" # real or iq
@@ -73,6 +74,7 @@ events=100
 [input]
 sps=2400000 # Input Sample Rate
 fft_size=131072 # FFT bins
+brightness_offset=0 # Waterfall brightness offset. Reduce to negative if you see black regions in the waterfall
 frequency=100000000 # Baseband frequency
 signal="iq" # real or iq
 accelerator="none" # Accelerator: none, cuda, opencl
@@ -116,6 +118,7 @@ events=100
 [input]
 sps=2400000 # Input Sample Rate
 fft_size=131072 # FFT bins
+brightness_offset=0 # Waterfall brightness offset. Reduce to negative if you see black regions in the waterfall
 frequency=100000000 # Baseband frequency
 signal="iq" # real or iq
 accelerator="none" # Accelerator: none, cuda, opencl
