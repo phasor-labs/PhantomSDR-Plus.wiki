@@ -9,7 +9,7 @@
 ### Is your Waterfall to low fps / running to slow?
 **Change this value to a higher number:**
 ```fft_size=131072```
-**The higher the faster the waterfall will run until its at the max FPS. I recommend doubling it and not doing it in weird steps, do *2 or *4 etc. **
+**The higher the faster the waterfall will run until its at the max FPS. I recommend doubling it and not doing it in weird steps, multiply by 2 or 4 etc. **
 
 ### Do you wanna save a bit of bandwidth?
 **Change this value to a lower number:**
