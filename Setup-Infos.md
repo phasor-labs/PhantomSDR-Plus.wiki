@@ -14,11 +14,11 @@
 ### Do you wanna save a bit of bandwidth?
 **Change this value to a lower number:**
 ```audio_sps=48000```
-**The lower this number is the less samplerate the users can choose, meaning you cant listen wider than this. For HF you can go down to 15000 or 12000 as most signals are not that wide. **
+**The lower this number is the less samplerate the users can choose, meaning you cant listen wider than this. For HF you can go down to 15000 or 12000 as most signals are not that wide.**
 
 ### What is fft_threads?
 **FFT Threads is the number of threads it uses of your CPU to convert time domain into frequency domain**
 ```fft_threads=4```
-**The higher this number the more Cores of your CPU it uses, set it to a good value depending on your CPU. **
+**The higher this number the more Cores of your CPU it uses, set it to a good value depending on your CPU.**
 
 
