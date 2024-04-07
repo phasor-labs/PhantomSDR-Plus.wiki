@@ -21,4 +21,7 @@
 ```fft_threads=4```
 **The higher this number the more Cores of your CPU it uses, set it to a good value depending on your CPU.**
 
-
+### Is the S Meter showing to high values?
+**SMeter Offset is the offset of the SMeter, set it to a minus value to reduce the smeter value otherwise to a higher value to higher it.**
+```smeter_offset=0```
+**The higher this number the higher the SMeter will show.**
