@@ -25,3 +25,32 @@
 **SMeter Offset is the offset of the SMeter, set it to a minus value to reduce the smeter value otherwise to a higher value to higher it.**
 ```smeter_offset=0```
 **The higher this number the higher the SMeter will show.**
+
+### How to add markers?
+To add markers add a file that is called "markers.json" and put in content like this (starting from Version 1.5.0):
+```json
+{
+  "markers": [
+    {
+      "frequency": 7100000,
+      "name": "40m Band",
+      "mode": "LSB"
+    },
+    {
+      "frequency": 14200000,
+      "name": "20m Band",
+      "mode": "USB"
+    },
+    {
+      "frequency": 28400000,
+      "name": "10m Band",
+      "mode": "USB"
+    },
+    {
+      "frequency": 100300000,
+      "name": "Radio",
+      "mode": "FM"
+    }
+  ]
+}
+```
