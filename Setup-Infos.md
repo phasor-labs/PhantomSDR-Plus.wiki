@@ -27,7 +27,7 @@
 **The higher this number the higher the SMeter will show.**
 
 ### How to add markers?
-To add markers add a file in the backend that is called "markers.json" next to the "config.toml" and put in content like this (starting from Version 1.5.0):
+To add markers add a file in the backend that is called markers.json in the same folder as the config.toml and put in content like this (starting from Version 1.5.0):
 ```json
 {
   "markers": [
