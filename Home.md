@@ -53,7 +53,6 @@ PhantomSDR-Plus supports a wide range of SDR hardware:
 - [Performance Optimization](Performance) - GPU acceleration and tuning
 - [Multi-user Setup](Multi-user) - Handling hundreds of users
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
-- [API Reference](API-Reference) - WebSocket and REST APIs
 
 ## 🛠️ Configuration Examples
 
