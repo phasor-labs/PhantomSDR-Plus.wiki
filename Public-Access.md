@@ -11,11 +11,6 @@ Share your WebSDR with the world by setting up public access.
 - ✅ WebSDR working locally
 - ✅ Good antenna system
 
-### **Legal Considerations**
-- Check local regulations for SDR operation
-- Ensure your setup complies with RF exposure limits
-- Consider any broadcasting restrictions
-
 ## 🔧 Configuration for Public Access
 
 ### **1. Edit config.toml**
