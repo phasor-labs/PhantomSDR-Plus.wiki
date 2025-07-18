@@ -5,35 +5,38 @@ Complete guide to installing PhantomSDR-Plus v2.0.0 on your system.
 ## 🖥️ System Requirements
 
 ### **Minimum Requirements**
-- **OS:** Ubuntu 22.04 LTS or Debian Bookworm
-- **CPU:** Dual-core processor (Intel i3 or AMD equivalent)
+- **OS:** Ubuntu 22.04 LTS, Debian Bookworm, or Raspberry Pi OS
+- **CPU:** Dual-core processor (Intel i3, AMD equivalent, or ARM Cortex-A72+)
 - **RAM:** 2GB (4GB recommended)
 - **Storage:** 500MB free space
 - **Network:** Stable internet connection
 
 ### **Recommended Requirements**
-- **OS:** Ubuntu 22.04 LTS
-- **CPU:** Quad-core+ processor (Intel i5/i7 or AMD Ryzen 5/7+)
+- **OS:** Ubuntu 22.04 LTS or Raspberry Pi OS (64-bit)
+- **CPU:** Quad-core+ processor (Intel i5/i7, AMD Ryzen 5/7+, or ARM Cortex-A78+)
 - **RAM:** 8GB+ (for high user counts)
-- **GPU:** OpenCL-compatible GPU (optional but recommended)
+- **GPU:** OpenCL-compatible GPU (optional but recommended for x86_64)
 - **Storage:** 1GB+ free space
 
 ### **Supported Operating Systems**
-- ✅ **Ubuntu 22.04 LTS** (Primary support)
-- ✅ **Debian Bookworm** (Tested)
+- ✅ **Ubuntu 22.04 LTS** (Primary support - x86_64)
+- ✅ **Debian Bookworm** (Tested - x86_64)
+- ✅ **Raspberry Pi OS (64-bit)** (ARM64 support)
 
 ## 📦 Quick Installation (Recommended)
 
-### **Step 1: Install Runtime Dependencies**
+### 🖥️ **x86_64 Systems (Intel/AMD)**
+
+#### **Step 1: Install Runtime Dependencies**
 
 For Ubuntu/Debian:
 ```bash
 sudo apt update
-sudo apt install libfftw3-bin libboost-iostreams1.83.0 libzstd1 libflac++10 \
-                 libopus0 libliquid1 libcurl4 libgomp1 libgcc-s1 libstdc++6
+sudo apt install libfftw3-bin libboost-iostreams1.74.0 libzstd1 libflac++6v5 \
+                 libopus0 libliquid1 libcurl4-openssl-dev libgomp1 libgcc-s1 libstdc++6
 ```
 
-### **Step 2: Install OpenCL Support (Required)**
+#### **Step 2: Install OpenCL Support (Required)**
 
 ```bash
 # Base OpenCL libraries (required)
@@ -49,7 +52,7 @@ sudo apt install nvidia-opencl-icd-xxx  # Replace xxx with your driver version
 sudo apt install mesa-opencl-icd
 ```
 
-### **Step 3: Download Release**
+#### **Step 3: Download Release**
 
 1. Go to [Releases](https://github.com/Steven9101/PhantomSDR-Plus/releases)
 2. Download the latest `phantomsdr-plus-2.0.0-opencl-linux-x86_64`
@@ -59,6 +62,47 @@ sudo apt install mesa-opencl-icd
 tar -xzf phantomsdr-plus-2.0.0-opencl-linux-x86_64.tar.gz
 cd phantomsdr-plus-2.0.0-opencl-linux-x86_64
 ```
+
+---
+
+### 🍓 **Raspberry Pi Systems (ARM64)**
+
+#### **Step 1: Install Runtime Dependencies**
+
+For **Raspberry Pi OS (64-bit)** and **ARM64**:
+```bash
+sudo apt update
+sudo apt install libfftw3-single3 libboost-iostreams1.74.0 libzstd1 libopus0 \
+                 libliquid1 libcurl4-openssl-dev libgomp1 libgcc-s1 libstdc++6 \
+                 libflac-dev
+```
+
+#### **Step 2: Download ARM Release**
+
+1. Go to [Releases](https://github.com/Steven9101/PhantomSDR-Plus/releases)
+2. Download the appropriate ARM release:
+   - **ARM64 (Pi 4/5):** `phantomsdr-plus-2.0.0-release-linux-arm64.tar.gz`
+3. Extract the archive:
+
+```bash
+tar -xzf phantomsdr-plus-2.0.0-release-linux-arm64.tar.gz
+cd phantomsdr-plus-2.0.0-release-linux-arm64
+```
+
+#### **🍓 Raspberry Pi Specific Features:**
+- 🔥 **ARM-optimized binaries** for maximum performance
+- 🌡️ **CPU temperature monitoring** with automatic warnings
+- 🔋 **Lower power consumption** compared to x86_64
+- 🛡️ **Automatic thermal throttling detection**
+- 🚫 **No OpenCL dependency** (most ARM devices lack compatible GPUs)
+
+#### **⚡ Performance Tips for Raspberry Pi:**
+- 🧊 **Use active cooling** (heatsink + fan recommended)
+- 🔌 **Ensure adequate power supply** (3A minimum for Pi 4, 5A for Pi 5)
+- 💾 **Use fast SD card** (Class 10 or better, A2 rating preferred)
+- 🌡️ **Monitor temperature:** `vcgencmd measure_temp`
+
+---
 
 ### **Step 4: Configure for Your SDR**
 
@@ -76,12 +120,17 @@ nano config.toml
 
 ### **Step 5: Test Installation**
 
-Verify OpenCL is working:
+For **x86_64 systems**, verify OpenCL is working:
 ```bash
 clinfo
 ```
 
-Run a basic test:
+For **Raspberry Pi**, use the convenient start script:
+```bash
+./start.sh
+```
+
+For **all systems**, run a basic test:
 ```bash
 # Example with RTL-SDR
 rtl_sdr -f 100000000 -s 2048000 - | ./spectrumserver --config config.toml
@@ -91,15 +140,28 @@ rtl_sdr -f 100000000 -s 2048000 - | ./spectrumserver --config config.toml
 
 ### **Install Build Dependencies**
 
-Ubuntu/Debian:
+#### **x86_64 Ubuntu/Debian:**
 ```bash
-sudo apt install build-essential cmake pkg-config meson libfftw3-dev \
-                 libwebsocketpp-dev libflac++-dev zlib1g-dev libzstd-dev \
-                 libboost-all-dev libopus-dev libliquid-dev git psmisc \
-                 libclfft-dev ocl-icd-opencl-dev nlohmann-json3-dev
+sudo apt install build-essential cmake pkg-config meson ninja-build git \
+                 libfftw3-dev libwebsocketpp-dev libflac++-dev zlib1g-dev libzstd-dev \
+                 libboost-all-dev libopus-dev libliquid-dev libcurl4-openssl-dev \
+                 libclfft-dev ocl-icd-opencl-dev libfec-dev nlohmann-json3-dev \
+                 patchelf nodejs npm
 ```
 
-Fedora:
+#### **Raspberry Pi (ARM64):**
+```bash
+sudo apt install build-essential cmake pkg-config meson ninja-build git \
+                 libfftw3-dev libwebsocketpp-dev libflac++-dev zlib1g-dev libzstd-dev \
+                 libboost-all-dev libopus-dev libliquid-dev libcurl4-openssl-dev \
+                 libfec-dev nlohmann-json3-dev patchelf
+
+# Install Node.js 20 LTS for frontend builds
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+#### **Fedora:**
 ```bash
 sudo dnf install g++ meson cmake fftw3-devel websocketpp-devel flac-devel \
                  zlib-devel boost-devel libzstd-devel opus-devel \
@@ -116,6 +178,9 @@ cd PhantomSDR-Plus
 # Configure build
 meson build --optimization 3
 
+# For ARM builds, add architecture flags
+meson build --optimization 3 -Dc_args='-march=armv8-a' -Dcpp_args='-march=armv8-a'
+
 # Compile
 meson compile -C build
 
@@ -124,23 +189,27 @@ meson compile -C build
 
 ### **Automated Build Script**
 
+For **x86_64**:
 ```bash
 chmod +x *.sh
 sudo ./install.sh
 ```
 
-> ⚠️ **Important:** Restart your terminal after running install.sh
 
+> ⚠️ **Important:** Restart your terminal after running install.sh
 
 ## 🧪 Verify Installation
 
 ### **Check Dependencies**
 ```bash
-# Verify OpenCL
+# For x86_64 - Verify OpenCL
 clinfo
 
-# Check library dependencies
+# For all systems - Check library dependencies
 ldd ./spectrumserver
+
+# For Raspberry Pi - Check CPU temperature
+vcgencmd measure_temp
 ```
 
 ### **Test Configuration**
@@ -175,9 +244,29 @@ sudo ufw allow 9002/tcp
 sudo ufw allow from any to any port 9002
 ```
 
+### **🍓 Raspberry Pi Specific Configuration**
+
+
+#### **Monitor System Health:**
+```bash
+# Create a monitoring script
+cat > monitor.sh << 'EOF'
+#!/bin/bash
+while true; do
+    echo "CPU Temp: $(vcgencmd measure_temp)"
+    echo "CPU Freq: $(vcgencmd measure_clock arm)"
+    echo "Throttling: $(vcgencmd get_throttled)"
+    echo "Memory: $(free -h | grep Mem)"
+    echo "---"
+    sleep 5
+done
+EOF
+chmod +x monitor.sh
+```
+
 ## 📊 Performance Optimization
 
-### **GPU Acceleration**
+### **GPU Acceleration (x86_64 only)**
 ```bash
 # Verify OpenCL devices
 clinfo
@@ -193,9 +282,15 @@ echo 'kernel.shmmax = 268435456' | sudo tee -a /etc/sysctl.conf
 sudo sysctl -p
 ```
 
+### **🍓 Raspberry Pi Optimization**
+```bash
+# Set performance governor
+echo 'performance' | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+```
+
 ## 🆘 Common Issues
 
-### **OpenCL Not Found**
+### **OpenCL Not Found (x86_64)**
 ```bash
 # Install OpenCL runtime
 sudo apt install ocl-icd-libopencl1 libclfft2
@@ -221,6 +316,19 @@ chmod +x spectrumserver
 # Check file permissions
 ls -la spectrumserver
 ```
+
+### **🍓 Raspberry Pi Specific Issues**
+
+
+#### **Power Supply Issues**
+```bash
+# Check for under-voltage
+vcgencmd get_throttled
+
+# 0x0 = OK, anything else indicates power issues
+# Use a higher capacity power supply (3A+ for Pi 4, 5A+ for Pi 5)
+```
+
 
 ## 🔄 Updating
 
@@ -248,3 +356,15 @@ meson compile -C build
 ---
 
 **Need help?** Check the [FAQ](FAQ) or visit the [Community Forum](https://phantomsdr.fun)
+
+## 🏗️ Architecture-Specific Notes
+
+### **🖥️ x86_64 Features:**
+- **OpenCL GPU acceleration** for enhanced performance
+- **Full optimization** for desktop/server environments
+- **All audio codecs** and DSP features included
+- **Maximum performance** for high user counts
+
+---
+
+**🎉 Enjoy your PhantomSDR-Plus installation!** 🎉
