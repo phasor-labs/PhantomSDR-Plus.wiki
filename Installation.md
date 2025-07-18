@@ -21,8 +21,6 @@ Complete guide to installing PhantomSDR-Plus v2.0.0 on your system.
 ### **Supported Operating Systems**
 - ✅ **Ubuntu 22.04 LTS** (Primary support)
 - ✅ **Debian Bookworm** (Tested)
-- ✅ **Fedora** (Community support)
-- ❌ **Ubuntu 24.04** (Not supported due to compilation issues)
 
 ## 📦 Quick Installation (Recommended)
 
