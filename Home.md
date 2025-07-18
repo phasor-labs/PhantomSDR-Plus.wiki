@@ -23,8 +23,6 @@ PhantomSDR-Plus supports a wide range of SDR hardware:
 | **RX888 MK2** | 0Hz - 200MHz | Up to 64MHz | [RX888 Setup](RX888-Setup) |
 | **Airspy HF+** | 9kHz - 31MHz/60-260MHz | Up to 912kHz | [Airspy HF+ Setup](Airspy-HF-Setup) |
 
-* RTL-SDR can go lower using direct-sampling
-
 ## 🎨 What's New in v2.0.0
 
 - **Complete UI Overhaul** - Modern, responsive design
@@ -41,8 +39,10 @@ PhantomSDR-Plus supports a wide range of SDR hardware:
 - [Installation Guide](Installation) - System requirements and setup
 - [Quick Start Tutorial](Quick-Start) - Get running in 5 minutes
 - [Configuration Overview](Configuration) - Understanding config files
+- [First Run Guide](First-Run) - Launch your WebSDR and start listening
 
 ### SDR Setup Guides
+- [SDR Device Overview](SDR-Setup) - Choose your hardware
 - [RTL-SDR Setup](RTL-SDR-Setup) - Popular USB dongles
 - [HackRF Setup](HackRF-Setup) - Wideband transceiver
 - [SDRPlay Setup](SDRPlay-Setup) - Professional receivers
@@ -50,26 +50,10 @@ PhantomSDR-Plus supports a wide range of SDR hardware:
 - [Airspy HF+ Setup](Airspy-HF-Setup) - HF specialist
 
 ### Advanced Topics
-- [Performance Optimization](Performance) - GPU acceleration and tuning
+- [Performance Guide](Performance) - Optimization and tuning
+- [Advanced Features](Advanced-Features) - Explore v2.0.0 capabilities
+- [Public Access Setup](Public-Access) - Share your WebSDR
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
-
-## 🛠️ Configuration Examples
-
-Ready-to-use configuration files for popular setups:
-
-- **[RTL-SDR FM/Amateur](RTL-SDR-Config)** - 2m/70cm amateur bands
-- **[HackRF Wideband](HackRF-Config)** - 20MHz bandwidth scanning
-- **[RSP1A HF](RSP1A-Config)** - HF amateur and broadcast bands
-- **[RX888 Direct Sampling](RX888-Config)** - LF/MF/HF coverage
-- **[Airspy HF+ MW/SW](Airspy-HF-Config)** - Medium/shortwave listening
-
-## 🔧 Common Tasks
-
-- **[Add a New SDR](Adding-SDR)** - Integrate additional hardware
-- **[Customize the Interface](UI-Customization)** - Themes and layouts
-- **[Set up Public Access](Public-Access)** - Share your WebSDR
-- **[Performance Tuning](Performance-Tuning)** - Optimize for your hardware
-- **[Backup & Restore](Backup-Restore)** - Save your configuration
 
 ## 💡 Tips & Tricks
 
@@ -85,12 +69,6 @@ Ready-to-use configuration files for popular setups:
 - **[Troubleshooting](Troubleshooting)** - Common problems and solutions
 - **[Community Forum](https://phantomsdr.fun)** - Ask questions and share tips
 - **[GitHub Issues](https://github.com/Steven9101/PhantomSDR-Plus/issues)** - Report bugs
-
-## 🤝 Contributing
-
-Help make PhantomSDR-Plus even better:
-
-- **[Contributing Guide](Contributing)** - How to contribute code
 
 ---
 
