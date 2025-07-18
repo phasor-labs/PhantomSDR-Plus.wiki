@@ -56,7 +56,7 @@ sudo apt install mesa-opencl-icd
 3. Extract the archive:
 
 ```bash
-tar -xzf phantomsdr-plus-2.0.0-opencl-linux-x86_64
+tar -xzf phantomsdr-plus-2.0.0-opencl-linux-x86_64.tar.gz
 cd phantomsdr-plus-2.0.0-opencl-linux-x86_64
 ```
 
