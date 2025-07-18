@@ -52,12 +52,12 @@ sudo apt install mesa-opencl-icd
 ### **Step 3: Download Release**
 
 1. Go to [Releases](https://github.com/Steven9101/PhantomSDR-Plus/releases)
-2. Download the latest `phantomsdr-plus-x.x.x-linux-x86_64.tar.gz`
+2. Download the latest `phantomsdr-plus-2.0.0-opencl-linux-x86_64`
 3. Extract the archive:
 
 ```bash
-tar -xzf phantomsdr-plus-*.tar.gz
-cd phantomsdr-plus-*
+tar -xzf phantomsdr-plus-2.0.0-opencl-linux-x86_64
+cd phantomsdr-plus-2.0.0-opencl-linux-x86_64
 ```
 
 ### **Step 4: Configure for Your SDR**
