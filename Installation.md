@@ -91,9 +91,6 @@ cd phantomsdr-plus-2.0.0-release-linux-arm64
 
 #### **🍓 Raspberry Pi Specific Features:**
 - 🔥 **ARM-optimized binaries** for maximum performance
-- 🌡️ **CPU temperature monitoring** with automatic warnings
-- 🔋 **Lower power consumption** compared to x86_64
-- 🛡️ **Automatic thermal throttling detection**
 - 🚫 **No OpenCL dependency** (most ARM devices lack compatible GPUs)
 
 #### **⚡ Performance Tips for Raspberry Pi:**
