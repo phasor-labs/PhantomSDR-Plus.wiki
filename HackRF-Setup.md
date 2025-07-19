@@ -67,44 +67,65 @@ hackrf_transfer -r /dev/null -f 100000000 -s 20000000
 
 ## ⚙️ Configuration
 
-### **1. Copy HackRF Configuration**
+### **1. Copy SDRPlay Configuration**
 
-```bash
-cp config.example.hackrf.toml config.toml
+```toml
+# PhantomSDR-Plus v2.0.0 Configuration Example - HackRF
+# This configuration is optimized for HackRF One SDR
+# Usage: hackrf_transfer -r - -f 98000000 -s 20000000 | ./spectrumserver --config config.toml
+
+[server]
+port=9002 # Server port for web interface
+html_root="frontend/dist/" # Path to web interface files
+otherusers=1 # Show other users' listening frequencies (1=enabled, 0=disabled)
+threads=2 # Number of processing threads (HackRF benefits from multiple threads)
+
+[websdr]
+register_online=false # Register WebSDR on https://sdr-list.xyz (true=public, false=private)
+name="My HackRF WebSDR" # Station name displayed on sdr-list.xyz and web interface
+antenna="Wideband Antenna" # Antenna description shown to users
+grid_locator="JO20KV" # 4 or 6 character grid locator for distance calculations
+hostname="" # Domain name for public access (leave empty for local use)
+operator="Your Callsign" # Operator name/callsign displayed in station info
+email="your.email@example.com" # Contact email for station information
+callsign_lookup_url="https://www.qrz.com/db/" # URL for callsign lookups in server info panel
+chat_enabled=true # Enable/disable chat functionality (new in v2.0.0)
+
+[limits]
+# Connection limits to prevent server overload
+audio=1000 # Maximum audio connections
+waterfall=1000 # Maximum waterfall connections
+events=1000 # Maximum event connections
+
+[input]
+# HackRF optimized settings - High sample rate capability
+sps=20000000 # Input sample rate (HackRF: 2-20MHz, 20MHz = 20MHz bandwidth)
+fft_size=1048576 # FFT bins for spectral analysis (large for high sample rates)
+brightness_offset=0 # Waterfall brightness adjustment (-50 to +50, negative = darker)
+frequency=98000000 # Center frequency in Hz (98MHz for FM broadcast band)
+signal="iq" # Signal type: "iq" for complex samples (HackRF provides IQ)
+accelerator="opencl" # GPU acceleration recommended for high sample rates
+audio_sps=192000 # Audio sample rate for demodulated output (high for wideband)
+audio_compression="flac" # Audio compression: "flac" (lossless only)
+waterfall_size=2048 # Waterfall display width in pixels
+waterfall_compression="zstd" # Waterfall compression: "zstd" only
+smeter_offset=0 # S-meter calibration offset in dB
+
+[input.driver]
+name="stdin" # Input driver: "stdin" for piped data from hackrf_transfer
+format="s8" # Sample format for HackRF: s8 (8-bit signed integers)
+
+[input.defaults]
+# Default settings when users first connect
+frequency=92400000 # Default frequency to display (92.4MHz FM)
+modulation="WBFM" # Default modulation mode: AM, FM, USB, LSB, CW, WBFM
+
 ```
 
-### **2. Edit Configuration**
+### **2. Put it into the Configuration**
 
 ```bash
 nano config.toml
-```
-
-### **3. Key Settings**
-
-```toml
-[server]
-port=9002
-threads=2  # HackRF benefits from multiple threads
-
-[websdr]
-name="My HackRF WebSDR"
-antenna="Wideband Antenna"
-operator="YOUR_CALLSIGN"
-
-[input]
-sps=20000000       # Sample rate (20MHz max)
-fft_size=1048576   # Large FFT for wideband
-frequency=98000000 # Center frequency
-signal="iq"        # HackRF provides IQ samples
-accelerator="opencl" # Recommended for high sample rates
-
-[input.driver]
-name="stdin"
-format="s8"        # HackRF uses signed 8-bit samples
-
-[input.defaults]
-frequency=92400000 # Default display frequency
-modulation="WBFM"  # Default mode for FM
 ```
 
 ## 🚀 Running PhantomSDR-Plus
