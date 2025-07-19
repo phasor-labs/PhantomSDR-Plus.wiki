@@ -53,7 +53,7 @@ airspy_rx -r /dev/null -f 7100000 -s 912000 -n 1000000
 
 ## ⚙️ Configuration
 
-### **1. Copy SDRPlay Configuration**
+### **1. Copy Airspy HF Configuration**
 
 ```toml
 # PhantomSDR-Plus v2.0.0 Configuration Example - SDRPlay RSP1A
