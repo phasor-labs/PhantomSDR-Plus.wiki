@@ -67,7 +67,7 @@ hackrf_transfer -r /dev/null -f 100000000 -s 20000000
 
 ## ⚙️ Configuration
 
-### **1. Copy SDRPlay Configuration**
+### **1. Copy HackRF Configuration**
 
 ```toml
 # PhantomSDR-Plus v2.0.0 Configuration Example - HackRF
