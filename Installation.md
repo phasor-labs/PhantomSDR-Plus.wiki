@@ -235,7 +235,7 @@ cd NovaSDR
 meson setup build
 meson compile -C build
 ```
-- Backend config, dependencies, and compile flags are defined in [`meson.build`](../meson.build).
+- Backend config, dependencies, and compile flags are defined in [`meson.build`](../blob/main/meson.build).
 
 3) Frontend: install and build
 ```bash
