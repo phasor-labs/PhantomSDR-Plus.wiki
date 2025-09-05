@@ -1,4 +1,4 @@
-<!-- Home page: clean design, no emojis, valid Mermaid, built-in web server only -->
+
 
 <h1 align="center">NovaSDR</h1>
 <p align="center"><i>formerly PhantomSDR-Plus</i></p>
