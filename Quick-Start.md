@@ -119,7 +119,7 @@ Open the UI: http://localhost:9002
 - Use the demodulation controls (AM, SAM, FM, WBFM, USB, LSB)
 - Review server info and markers within the UI
 
-![NovaSDR UI](../websdr.PNG)
+![NovaSDR UI](https://github.com/Steven9101/NovaSDR/blob/main/docs/websdr.PNG)
 
 ---
 
