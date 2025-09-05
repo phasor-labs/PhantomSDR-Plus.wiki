@@ -83,14 +83,14 @@ Key backend entry points:
 
 ## Quick links
 
-- First run: [Quick Start](./Quick-Start.md)
-- Build and dependencies: [Installation](./Installation.md)
-- Complete configuration reference: [Configuration](./Configuration.md)
-- Device guides and curated profiles: [Devices](./Devices.md)
-- Operating and performance tuning: [Operations](./Operations.md)
-- UI and development: [Frontend](./Frontend.md)
-- Common issues: [Troubleshooting](./Troubleshooting.md)
-- Contributing: [Contributing](./Contributing.md)
+- First run: [Quick Start](./Quick-Start)
+- Build and dependencies: [Installation](./Installation)
+- Complete configuration reference: [Configuration](./Configuration)
+- Device guides and curated profiles: [Devices](./Devices)
+- Operating and performance tuning: [Operations](./Operations)
+- UI and development: [Frontend](./Frontend)
+- Common issues: [Troubleshooting](./Troubleshooting)
+- Contributing: [Contributing](./Contributing)
 - FAQ: [FAQ](./FAQ.md)
 
 ---
