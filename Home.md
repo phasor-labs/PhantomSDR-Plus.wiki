@@ -91,7 +91,7 @@ Key backend entry points:
 - UI and development: [Frontend](./Frontend)
 - Common issues: [Troubleshooting](./Troubleshooting)
 - Contributing: [Contributing](./Contributing)
-- FAQ: [FAQ](./FAQ.md)
+- FAQ: [FAQ](./FAQ)
 
 ---
 
