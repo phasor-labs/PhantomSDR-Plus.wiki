@@ -6,9 +6,9 @@ NovaSDR’s UI is a Svelte + Vite + Tailwind application. It is built once and s
 > The UI automatically discovers the backend using the current browser origin and opens WebSocket connections for waterfall, audio, and events.
 
 Backend endpoint wiring in the UI:
-- [`export const waterfall = new SpectrumWaterfall(baseUri + "/waterfall");`](../../frontend/src/lib/backend.js:11)
-- [`export const audio = new SpectrumAudio(baseUri + "/audio");`](../../frontend/src/lib/backend.js:12)
-- [`export const events = new SpectrumEvents(baseUri + "/events");`](../../frontend/src/lib/backend.js:13)
+- [`export const waterfall = new SpectrumWaterfall(baseUri + "/waterfall");`](../../frontend/blob/main/src/lib/backend.js:11)
+- [`export const audio = new SpectrumAudio(baseUri + "/audio");`](../../frontend/blob/main/src/lib/backend.js:12)
+- [`export const events = new SpectrumEvents(baseUri + "/events");`](../../frontend/blob/main/src/lib/backend.js:13)
 
 ---
 
